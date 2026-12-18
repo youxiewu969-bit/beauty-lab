@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美妝實驗室</title>
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <a class="brand" href="home.html">美妝實驗室</a>
+
+      <div class="nav-links">
+        <a href="home.html">首頁</a>
+        <a href="#guide">化妝入門</a>
+        <a href="#members">日常化妝包</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+
+      <div class="hero-text">
+        <p class="subtitle">DAILY MAKEUP</p>
+
+        <h1>今天想畫<br>什麼顏色？</h1>
+
+        <p class="description">
+          探索不同的眼影與唇彩搭配，找到屬於今天的妝容。
+        </p>
+
+        <button id="draw-button" type="button">
+          抽今日搭配
+        </button>
+      </div>
+
+      <div class="hero-result">
+
+        <h2 id="look-name" aria-live="polite"></h2>
+
+        <div class="product-grid" id="product-grid">
+
+          <article class="product-card">
+
+            <button class="product-image" id="eye-image"
+                    type="button" aria-label="切換眼影試色">
+
+              <img id="eye-normal" class="normal-img" alt="眼影盤">
+
+              <img id="eye-try" class="try-img" alt="眼影試色">
+
+            </button>
+
+            <p class="category">EYESHADOW</p>
+            <h3 id="eye-brand"></h3>
+            <p id="eye-name"></p>
+
+          </article>
+
+          <article class="product-card">
+
+            <button class="product-image" id="lip-image"
+                    type="button" aria-label="切換唇彩試色">
+
+              <img id="lip-normal" class="normal-img" alt="唇彩">
+
+              <img id="lip-try" class="try-img" alt="唇彩試色">
+
+            </button>
+
+            <p class="category">LIP COLOR</p>
+            <h3 id="lip-brand"></h3>
+            <p id="lip-name"></p>
+
+          </article>
+
+        </div>
+
+        <p id="look-description"></p>
+
+      </div>
+
+    </section>
+
+    <section class="guide" id="guide">
+
+  <p class="subtitle">MAKEUP GUIDE</p>
+  <h2>化妝入門</h2>
+
+  <div class="guide-grid">
+
+    <button class="guide-card active" type="button"
+            onclick="showGuide(0)" aria-pressed="true">
+      <img src="化妝品/入門/skincare.png" alt="妝前保養">
+      <h3>妝前保養</h3>
+      <p>SKINCARE</p>
+    </button>
+
+    <button class="guide-card" type="button"
+            onclick="showGuide(1)" aria-pressed="false">
+      <img src="化妝品/入門/base.png" alt="底妝">
+      <h3>底妝</h3>
+      <p>BASE MAKEUP</p>
+    </button>
+
+    <button class="guide-card" type="button"
+            onclick="showGuide(2)" aria-pressed="false">
+      <img src="化妝品/入門/powder.png" alt="定妝">
+      <h3>定妝</h3>
+      <p>SETTING</p>
+    </button>
+
+    <button class="guide-card" type="button"
+            onclick="showGuide(3)" aria-pressed="false">
+      <img src="化妝品/入門/eye.png" alt="眼妝">
+      <h3>眼妝</h3>
+      <p>EYE MAKEUP</p>
+    </button>
+
+    <button class="guide-card" type="button"
+            onclick="showGuide(4)" aria-pressed="false">
+      <img src="化妝品/入門/lip.png" alt="唇彩">
+      <h3>唇彩</h3>
+      <p>LIP COLOR</p>
+    </button>
+
+  </div>
+
+  <div class="guide-detail" id="guide-detail" aria-live="polite">
+
+    <h3 id="guide-title"></h3>
+
+    <p id="guide-description"></p>
+
+    <table class="guide-table">
+      <thead>
+        <tr>
+          <th>產品種類</th>
+          <th>主要用途</th>
+          <th>使用特色</th>
+        </tr>
+      </thead>
+
+      <tbody id="guide-content"></tbody>
+    </table>
+
+  </div>
+
+</section>
+
+    <section class="members" id="members">
+      <h2>我們的日常化妝包</h2>
+
+      <div class="daily-bags">
+
+  <a class="bag-link" href="yuzuki/member1.html">
+    <span class="bag-body">
+      <span class="bag-num">MEMBER 01</span>
+      <strong class="bag-title">Yuzuki 的化妝包</strong>
+      <span class="bag-cta">打開化妝包　→</span>
+    </span>
+
+    <span class="bag-art" aria-hidden="true">
+      <span class="bag-pan">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="bag-stick"></span>
+    </span>
+  </a>
+
+  <a class="bag-link bag-second" href="jieyu/member2.html">
+    <span class="bag-body">
+      <span class="bag-num">MEMBER 02</span>
+      <strong class="bag-title">Jieyu 的化妝包</strong>
+      <span class="bag-cta">打開化妝包　→</span>
+    </span>
+
+    <span class="bag-art" aria-hidden="true">
+      <span class="bag-pan">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="bag-stick"></span>
+    </span>
+  </a>
+
+</div>
+    </section>
+    <section class="about" id="about">
+
+  <p class="subtitle">ABOUT US</p>
+
+  <h2>關於美妝實驗室</h2>
+
+  <div class="about-content">
+
+    <p>
+      每個人都有屬於自己的化妝習慣，
+      也有不同的美感與喜好。
+    </p>
+
+    <p>
+      我們將小組命名為「美妝實驗室」，
+      因為化妝就像一場日常實驗，
+      透過不同產品、色彩與技巧的嘗試，
+      慢慢找到適合自己的妝容。
+    </p>
+
+    <p>
+      在這裡，我們分享彼此的日常化妝包與使用經驗，
+      從基礎的化妝步驟到眼影與唇彩的搭配，
+      讓剛接觸美妝的人也能輕鬆入門。
+    </p>
+
+  </div>
+
+</section>
+<div class="design-section" id="design-guide">
+
+  <p class="subtitle">COLOR PALETTE</p>
+  <h2>色彩規劃</h2>
+
+  <p class="design-description">
+    以低飽和度的暖色調為主，運用奶油白、裸粉色與玫瑰色，
+    搭配深色文字，營造柔和、簡約且具有質感的美妝網站風格。
+  </p>
+
+  <div class="color-grid">
+
+    <div class="color-card">
+      <div class="color-box" style="background-color: #FCF7F2;"></div>
+      <h3>奶油白</h3>
+      <p>#FCF7F2</p>
+    </div>
+
+    <div class="color-card">
+      <div class="color-box" style="background-color: #F7E7E5;"></div>
+      <h3>裸粉色</h3>
+      <p>#F7E7E5</p>
+    </div>
+
+    <div class="color-card">
+      <div class="color-box" style="background-color: #B98589;"></div>
+      <h3>乾燥玫瑰</h3>
+      <p>#B98589</p>
+    </div>
+
+    <div class="color-card">
+      <div class="color-box" style="background-color: #843E4C;"></div>
+      <h3>酒紅色</h3>
+      <p>#843E4C</p>
+    </div>
+
+    <div class="color-card">
+      <div class="color-box" style="background-color: #432C2B;"></div>
+      <h3>深可可棕</h3>
+      <p>#432C2B</p>
+    </div>
+
+  </div>
+<button class="palette-btn"
+        type="button"
+        onclick="document.getElementById('paletteModal').showModal()">
+  查看完整配色
+</button>
+
+<dialog id="paletteModal" class="palette-modal"
+        aria-labelledby="paletteTitle">
+
+  <button class="close-btn"
+          type="button"
+          aria-label="關閉"
+          onclick="document.getElementById('paletteModal').close()">
+    ×
+  </button>
+
+  <p class="subtitle">COLOR PALETTE</p>
+
+  <h2 id="paletteTitle">網站配色規劃</h2>
+
+  <img src="palette.png.png" alt="美妝實驗室五色色票">
+
+  <p class="palette-source">
+    配色工具 ｜ Coolors
+  </p>
+
+</dialog>
+
+
+  <div class="principles">
+
+    <p class="subtitle">DESIGN PRINCIPLES</p>
+    <h2>介面設計原理</h2>
+
+    <div class="principle-grid">
+
+      <div class="principle-card">
+        <span>01</span>
+        <h3>為一致性努力</h3>
+        <p>
+          統一網站的配色、字體、按鈕及圓角卡片設計，
+          讓使用者在不同區域都能維持相同的瀏覽習慣。
+        </p>
+      </div>
+
+      <div class="principle-card">
+        <span>02</span>
+        <h3>滿足普遍可用性</h3>
+        <p>
+          透過響應式網頁設計，依照不同裝置的螢幕大小
+          調整版面排列，提升閱讀與操作的便利性。
+        </p>
+      </div>
+
+      <div class="principle-card">
+        <span>03</span>
+        <h3>提供有用的回饋</h3>
+        <p>
+          當使用者點擊抽籤按鈕或選擇化妝品分類時，
+          畫面會立即更新對應的圖片與文字內容。
+        </p>
+      </div>
+
+      <div class="principle-card">
+        <span>08</span>
+        <h3>減少短期記憶負擔</h3>
+        <p>
+          利用商品圖片、分類名稱及表格整理資訊，
+          讓使用者能直接辨識與比較不同產品的用途。
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </main>
+
+  <footer class="footer">
+
+  <div class="footer-content">
+
+    <h2>美妝實驗室</h2>
+
+    <p class="footer-en">BEAUTY LAB</p>
+
+    <p class="footer-description">
+      探索色彩，分享日常，找到屬於自己的美。
+    </p>
+
+    <div class="footer-links">
+      <a href="#top">首頁</a>
+      <a href="#guide">化妝入門</a>
+      <a href="#members">日常化妝包</a>
+      <a href="#about">關於我們</a>
+      <a href="#design-guide">設計理念</a>
+    </div>
+
+    <div class="footer-line"></div>
+
+    <p class="copyright">
+      © 2026 BEAUTY LAB · 美妝實驗室
+    </p>
+
+    <p class="footer-note">
+      本網站為課程專題作品，僅供學術交流使用。
+    </p>
+
+  </div>
+
+</footer>
+
+  <script>
+  const looks = [
+    {
+      name: "溫柔奶茶妝",
+
+      eyeBrand: "heme",
+      eyeName: "六色眼影盤 28 淺楓",
+      eyeImage: "化妝品/抽籤/first heme28.png",
+
+      lipBrand: "KATE",
+      lipName: "怪獸級持色唇膏 03 暖陽奶茶",
+      lipImage: "化妝品/抽籤/first kate03.png",
+
+      description: "柔和的暖粉眼影搭配奶茶色唇膏，適合日常上課與出門。"
+    },
+
+    {
+      name: "浪漫玫瑰妝",
+
+      eyeBrand: "CLIO",
+      eyeName: "玩色百搭空氣眼影盤 02 玫瑰花園",
+      eyeImage: "化妝品/抽籤/眼影clio.png",
+
+      lipBrand: "MAYBELLINE",
+      lipName: "超持久水光鎖吻唇釉 275 玫瑰可麗露",
+      lipImage: "化妝品/抽籤/mabeline(2).png",
+
+      description: "玫瑰色眼影與水光唇彩相互呼應，適合約會與聚餐。"
+    },
+
+    {
+      name: "清透蜜桃妝",
+
+      eyeBrand: "JUDYDOLL",
+      eyeName: "精巧六色眼影盤 01 氧感蜜桃",
+      eyeImage: "化妝品/抽籤/judydoll(3).png",
+
+      lipBrand: "DIOR",
+      lipName: "癮誘粉漾潤唇膏 004 珊瑚橘",
+      lipImage: "化妝品/抽籤/dior(3).png",
+
+      description: "蜜桃色眼影搭配清透珊瑚唇色，呈現自然輕盈的妝感。"
+    }
+  ];
+
+  let current = 0;
+
+  const productGrid = document.getElementById("product-grid");
+
+  function showLook(index) {
+    const look = looks[index];
+
+    document.getElementById("look-name").textContent = look.name;
+
+    document.getElementById("eye-brand").textContent = look.eyeBrand;
+    document.getElementById("eye-name").textContent = look.eyeName;
+    document.getElementById("eye-normal").src = look.eyeImage;
+    document.getElementById("eye-normal").alt = look.eyeName;
+
+    document.getElementById("lip-brand").textContent = look.lipBrand;
+    document.getElementById("lip-name").textContent = look.lipName;
+    document.getElementById("lip-normal").src = look.lipImage;
+    document.getElementById("lip-normal").alt = look.lipName;
+
+    document.getElementById("look-description").textContent = look.description;
+
+    productGrid.classList.remove("fade-up");
+    void productGrid.offsetWidth;
+    productGrid.classList.add("fade-up");
+  }
+
+  document.getElementById("draw-button").addEventListener("click", function () {
+    const offset = 1 + Math.floor(Math.random() * (looks.length - 1));
+
+    current = (current + offset) % looks.length;
+
+    showLook(current);
+  });
+  const guides = [
+  {
+    title: "妝前保養",
+    description: "上妝前先依照自己的膚質做好保養，讓後續底妝更容易均勻服貼。",
+    products: [
+      ["化妝水", "補充水分", "質地輕盈，可依需求使用"],
+      ["精華液", "針對不同保養需求", "依照成分與膚質選擇"],
+      ["乳液", "保濕及鎖水", "質地通常較乳霜清爽"],
+      ["乳霜", "加強保濕", "質地較滋潤，適合乾燥部位"]
+    ]
+  },
+
+  {
+    title: "底妝",
+    description: "底妝主要用於均勻膚色與修飾瑕疵，可以依照想要的遮瑕度及妝感選擇產品。",
+    products: [
+      ["妝前乳", "修飾膚況", "可選擇保濕、控油或校色類型"],
+      ["粉底液", "均勻膚色", "容易調整用量與遮瑕程度"],
+      ["氣墊粉餅", "快速完成底妝", "方便攜帶與補妝"],
+      ["遮瑕膏", "局部修飾瑕疵", "適合黑眼圈、痘疤等部位"]
+    ]
+  },
+
+  {
+    title: "定妝",
+    description: "定妝可以幫助維持妝容完整度，依照膚質與喜歡的妝感選擇適合的方式。",
+    products: [
+      ["蜜粉", "吸附多餘油脂", "可使用粉撲或刷具上妝"],
+      ["蜜粉餅", "定妝與補妝", "方便攜帶，適合外出使用"],
+      ["定妝噴霧", "提升持妝度", "可依需求選擇光澤或霧面妝感"]
+    ]
+  },
+
+  {
+    title: "眼妝",
+    description: "透過不同顏色、深淺與線條，增加眼部的立體感，打造自己喜歡的眼神。",
+    products: [
+      ["眼影", "增加眼部層次", "可選擇霧面、珠光或亮片"],
+      ["眼線液筆", "描繪眼部線條", "線條清晰，適合勾勒眼尾"],
+      ["眼線膠筆", "加強眼部輪廓", "線條柔和，可暈染使用"],
+      ["睫毛膏", "修飾睫毛", "可選擇纖長、濃密或捲翹類型"]
+    ]
+  },
+
+  {
+    title: "唇彩",
+    description: "唇彩能改變整體妝容的氛圍，可以搭配眼影色系、穿搭或當天的心情挑選。",
+    products: [
+      ["口紅", "修飾唇色", "色彩與質地選擇多樣"],
+      ["唇釉", "呈現不同光澤與色彩", "可選擇水光或霧面質地"],
+      ["唇蜜", "增加水潤光澤", "適合單擦或疊擦"],
+      ["潤色護唇膏", "保濕與自然提亮唇色", "適合日常淡妝與素顏"]
+    ]
+  }
+];
+
+function showGuide(index) {
+  const guide = guides[index];
+
+  document.getElementById("guide-title").textContent = guide.title;
+
+  document.getElementById("guide-description").textContent =
+    guide.description;
+
+  const content = document.getElementById("guide-content");
+
+  content.innerHTML = "";
+
+  guide.products.forEach(function (product) {
+    content.innerHTML += `
+      <tr>
+        <td>${product[0]}</td>
+        <td>${product[1]}</td>
+        <td>${product[2]}</td>
+      </tr>
+    `;
+  });
+
+  const cards = document.querySelectorAll(".guide-card");
+
+  cards.forEach(function (card, i) {
+    card.classList.toggle("active", i === index);
+    card.setAttribute("aria-pressed", i === index);
+  });
+
+  const detail = document.getElementById("guide-detail");
+
+  detail.classList.remove("fade-up");
+  void detail.offsetWidth;
+  detail.classList.add("fade-up");
+}
+
+showGuide(0);
+
+  showLook(current);
+</script>
+
+</body>
+</html>
